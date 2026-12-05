@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InkSnip — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-soft: #1e293b;
+        --border: #1f2937;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .lang-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    h1 { font-size: 1.55rem; margin: 16px 0 6px; }
+    h2 { font-size: 1.1rem; margin: 24px 0 8px; }
+    p, li { color: var(--text); font-size: 0.96rem; }
+    .meta { color: var(--muted); font-size: 0.88rem; margin-top: 0; }
+    ul { padding-left: 20px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+    }
+    .lang-panel { display: none; }
+    .lang-panel.active { display: block; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="top">
+      <div class="brand">InkSnip</div>
+      <div class="lang-bar" role="tablist" aria-label="Language">
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')">English</button>
+        <button class="lang-btn" data-lang="ko" onclick="setLang('ko')">한국어</button>
+        <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
+        <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">简体中文</button>
+      </div>
+    </div>
+
+    <!-- ENGLISH -->
+    <section id="panel-en" class="lang-panel active">
+      <div class="badge">100% Offline · Zero Data Collection · No Ads · No Tracking</div>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective date: December 5, 2026 · Package ID: <code>com.dreaminglizard.inksnip</code></p>
+
+      <h2>1. Summary</h2>
+      <p>InkSnip does not collect, store, transmit, or share any personal or usage data. The app does not request the Android <code>INTERNET</code> permission, contains no ads, no analytics SDKs, and no third-party tracking libraries.</p>
+
+      <h2>2. On-Device Data Storage &amp; Security</h2>
+      <ul>
+        <li><strong>Encrypted Local Notes:</strong> Your handwriting pages and settings are stored strictly inside the app's private storage and encrypted using Android Keystore (AES-256-GCM).</li>
+        <li><strong>Private Temporary Captures:</strong> Cropped PNG images are kept inside private app storage (invisible to your photo gallery) solely so you can copy, drag-and-drop, or share them into other apps. They are only exported to your device gallery (<code>Pictures/InkSnip</code>) when you explicitly tap Save.</li>
+        <li><strong>No Cloud Backup:</strong> Android cloud backup and ADB backup are disabled (<code>allowBackup=false</code>).</li>
+        <li><strong>Full User Control:</strong> You can enable optional screenshot blocking (<code>FLAG_SECURE</code>) and permanently delete all local notes, captures, and InkSnip clipboard items in one tap inside <em>Security &amp; Privacy</em>.</li>
+      </ul>
+
+      <h2>3. Permissions Used</h2>
+      <ul>
+        <li><code>SYSTEM_ALERT_WINDOW</code> (optional): Allows displaying the floating drawing bubble and mini pad over other apps when you enable Floating Overlay mode.</li>
+        <li><code>FOREGROUND_SERVICE</code> &amp; <code>FOREGROUND_SERVICE_SPECIAL_USE</code>: Keeps the user-initiated floating drawing overlay active with an ongoing notification while you sketch over other apps.</li>
+        <li><code>POST_NOTIFICATIONS</code> (optional, Android 13+): Displays the ongoing notification that lets you expand, collapse, or stop the floating overlay.</li>
+        <li><code>WRITE_EXTERNAL_STORAGE</code> (Android 8–9 only, <code>maxSdkVersion=28</code>): Used only if you manually tap Save to Gallery on older Android versions.</li>
+      </ul>
+
+      <h2>4. Third-Party Sharing</h2>
+      <p>InkSnip never shares data automatically. Images are transferred to other apps (such as AI assistants or messaging apps) only when you explicitly copy, drag-and-drop, or share a cropped image.</p>
+
+      <h2>5. Children's Privacy</h2>
+      <p>Because InkSnip collects no personal data from any user, it does not knowingly collect personal information from children.</p>
+
+      <h2>6. Contact</h2>
+      <p>If you have questions about this Privacy Policy, contact the developer at: <strong><a href="mailto:dreaminglizard.support@gmail.com">dreaminglizard.support@gmail.com</a></strong></p>
+    </section>
+
+    <!-- KOREAN -->
+    <section id="panel-ko" class="lang-panel">
+      <div class="badge">100% 오프라인 · 개인정보 미수집 · 광고 없음 · 추적 없음</div>
+      <h1>개인정보처리방침</h1>
+      <p class="meta">시행일: 2026년 12월 5일 · 패키지 ID: <code>com.dreaminglizard.inksnip</code></p>
+
+      <h2>1. 요약</h2>
+      <p>InkSnip은 사용자의 어떠한 개인정보나 이용 기록도 수집·전송·공유하지 않습니다. 앱은 안드로이드 <code>INTERNET</code> 권한을 요청하지 않으며, 광고·분석 SDK·제3자 추적 라이브러리를 일절 포함하지 않습니다.</p>
+
+      <h2>2. 기기 내 데이터 저장 및 보안</h2>
+      <ul>
+        <li><strong>암호화된 로컬 필기:</strong> 필기 페이지와 설정은 앱 전용 비공개 저장소에만 저장되며 Android Keystore(AES-256-GCM)로 암호화됩니다.</li>
+        <li><strong>비공개 임시 캡처:</strong> 크롭한 PNG 이미지는 클립보드 복사·드래그&amp;드롭·공유를 위해 갤러리에 노출되지 않는 앱 내부 폴더에만 보관됩니다. 사용자가 직접 [갤러리 저장]을 누른 경우에만 기기 갤러리(<code>Pictures/InkSnip</code>)에 저장됩니다.</li>
+        <li><strong>클라우드 백업 차단:</strong> Android 클라우드 자동 백업 및 ADB 백업이 비활성화되어 있습니다(<code>allowBackup=false</code>).</li>
+        <li><strong>사용자 완전 통제:</strong> 앱 내 <em>보안 및 정보</em>에서 화면 캡처 차단(<code>FLAG_SECURE</code>)을 켜거나, 한 번의 탭으로 모든 필기·캡처·클립보드 항목을 영구 삭제할 수 있습니다.</li>
+      </ul>
+
+      <h2>3. 사용 권한 안내</h2>
+      <ul>
+        <li><code>SYSTEM_ALERT_WINDOW</code> (선택): 플로팅 오버레이 모드를 켰을 때 다른 앱 위에 필기 버블과 미니 패드를 표시하기 위해 사용합니다.</li>
+        <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_SPECIAL_USE</code>: 사용자가 실행한 플로팅 필기 오버레이를 알림과 함께 안정적으로 유지하기 위해 사용합니다.</li>
+        <li><code>POST_NOTIFICATIONS</code> (선택, Android 13+): 플로팅 오버레이를 펼치기·접기·종료할 수 있는 알림을 표시합니다.</li>
+        <li><code>WRITE_EXTERNAL_STORAGE</code> (Android 8~9 전용, <code>maxSdkVersion=28</code>): 구버전 기기에서 사용자가 직접 [갤러리 저장]을 누를 때만 사용합니다.</li>
+      </ul>
+
+      <h2>4. 제3자 제공</h2>
+      <p>InkSnip은 어떤 데이터도 자동으로 외부에 제공하지 않습니다. 크롭한 이미지는 사용자가 직접 복사·드래그&amp;드롭·공유를 실행한 경우에만 사용자가 선택한 앱으로 전달됩니다.</p>
+
+      <h2>5. 아동 개인정보 보호</h2>
+      <p>InkSnip은 모든 사용자로부터 어떠한 개인정보도 수집하지 않으므로 아동의 개인정보 역시 수집하지 않습니다.</p>
+
+      <h2>6. 문의처</h2>
+      <p>본 개인정보처리방침에 대한 문의는 개발자 이메일로 연락해 주세요: <strong><a href="mailto:dreaminglizard.support@gmail.com">dreaminglizard.support@gmail.com</a></strong></p>
+    </section>
+
+    <!-- JAPANESE -->
+    <section id="panel-ja" class="lang-panel">
+      <div class="badge">完全オフライン · データ収集なし · 広告なし · 追跡なし</div>
+      <h1>プライバシーポリシー</h1>
+      <p class="meta">発効日: 2026年12月5日 · パッケージID: <code>com.dreaminglizard.inksnip</code></p>
+
+      <h2>1. 概要</h2>
+      <p>InkSnipは個人データや利用状況データを一切収集・送信・共有しません。Androidの<code>INTERNET</code>権限を要求せず、広告・解析SDK・第三者トラッキングを含みません。</p>
+
+      <h2>2. 端末内データ保存とセキュリティ</h2>
+      <ul>
+        <li><strong>暗号化ローカル保存:</strong> 手書きページと設定はアプリ専用の非公開ストレージにのみ保存され、Android Keystore (AES-256-GCM) で暗号化されます。</li>
+        <li><strong>非公開の一時切り抜き画像:</strong> 切り抜いたPNG画像はコピー・ドラッグ＆ドロップ・共有のためにアプリ専用領域に保管され、ギャラリーには自動保存されません。手動で「保存」を押した場合のみ<code>Pictures/InkSnip</code>へ書き出されます。</li>
+        <li><strong>バックアップ無効:</strong> クラウドバックアップおよびADBバックアップは無効化されています (<code>allowBackup=false</code>)。</li>
+        <li><strong>完全削除と画面保護:</strong> 「セキュリティとプライバシー」画面から画面キャプチャ防止 (<code>FLAG_SECURE</code>) の切替や、全ローカルデータ・切り抜き画像・クリップボードの一括完全削除が可能です。</li>
+      </ul>
+
+      <h2>3. 使用する権限</h2>
+      <ul>
+        <li><code>SYSTEM_ALERT_WINDOW</code>（任意）: フローティングモード有効時に他アプリ上へ手書きパッドを表示します。</li>
+        <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_SPECIAL_USE</code>: ユーザーが起動したフローティングパッドを通知付きで安定維持します。</li>
+        <li><code>POST_NOTIFICATIONS</code>（任意・Android 13以降）: オーバーレイの展開・折りたたみ・終了操作を行う通知を表示します。</li>
+        <li><code>WRITE_EXTERNAL_STORAGE</code>（Android 8〜9のみ・<code>maxSdkVersion=28</code>）: 旧OSで手動のギャラリー保存を行う場合のみ使用します。</li>
+      </ul>
+
+      <h2>4. 第三者提供</h2>
+      <p>自動的な外部送信や共有は行いません。ユーザーが明示的にコピー・ドラッグ＆ドロップ・共有を実行した画像のみ、選択先アプリへ渡されます。</p>
+
+      <h2>5. お問い合わせ</h2>
+      <p>本ポリシーに関するお問い合わせ先: <strong><a href="mailto:dreaminglizard.support@gmail.com">dreaminglizard.support@gmail.com</a></strong></p>
+    </section>
+
+    <!-- SIMPLIFIED CHINESE -->
+    <section id="panel-zh" class="lang-panel">
+      <div class="badge">纯离线 · 零数据收集 · 无广告 · 无追踪</div>
+      <h1>隐私政策</h1>
+      <p class="meta">生效日期：2026年12月5日 · 应用包名：<code>com.dreaminglizard.inksnip</code></p>
+
+      <h2>1. 概要</h2>
+      <p>InkSnip 不收集、不上传、不共享任何个人数据或使用行为数据。本应用不申请 Android <code>INTERNET</code> 网络权限，不含广告、不含统计分析 SDK，也不含任何第三方追踪组件。</p>
+
+      <h2>2. 本地数据存储与安全</h2>
+      <ul>
+        <li><strong>本地加密存储：</strong> 您的手写页面和设置仅保存在应用私有目录中，并使用 Android Keystore (AES-256-GCM) 加密。</li>
+        <li><strong>私有临时裁剪图片：</strong> 裁剪生成的 PNG 图片仅保存在应用私有空间（不会自动出现在系统相册中），仅用于剪贴板复制、分屏拖拽或分享。仅当您手动点击“保存到相册”时才会写入 <code>Pictures/InkSnip</code>。</li>
+        <li><strong>禁止自动备份：</strong> 已禁用 Android 云备份和 ADB 备份 (<code>allowBackup=false</code>)。</li>
+        <li><strong>完全掌控：</strong> 您可在“安全与隐私”中开启截屏保护 (<code>FLAG_SECURE</code>)，或一键彻底删除所有本地笔迹、裁剪图片以及 InkSnip 剪贴板记录。</li>
+      </ul>
+
+      <h2>3. 权限说明</h2>
+      <ul>
+        <li><code>SYSTEM_ALERT_WINDOW</code>（可选）：开启悬浮手写窗时在其他应用上方显示悬浮球与手写画布。</li>
+        <li><code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_SPECIAL_USE</code>：在您主动启用悬浮手写窗时，配合常驻通知保持其稳定运行。</li>
+        <li><code>POST_NOTIFICATIONS</code>（可选，Android 13+）：显示用于展开、收起或关闭悬浮窗的常驻通知。</li>
+        <li><code>WRITE_EXTERNAL_STORAGE</code>（仅 Android 8–9，<code>maxSdkVersion=28</code>）：仅在旧版系统手动保存到相册时使用。</li>
+      </ul>
+
+      <h2>4. 第三方共享</h2>
+      <p>InkSnip 不会自动向任何第三方发送数据。仅在您主动执行复制、拖拽或分享操作时，将裁剪图片传递给您选择的目标应用。</p>
+
+      <h2>5. 联系方式</h2>
+      <p>如对本隐私政策有疑问，请联系开发者：<strong><a href="mailto:dreaminglizard.support@gmail.com">dreaminglizard.support@gmail.com</a></strong></p>
+    </section>
+  </main>
+
+  <script>
+    function setLang(code) {
+      document.querySelectorAll('.lang-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      const panel = document.getElementById('panel-' + code) || document.getElementById('panel-en');
+      const btn = document.querySelector('.lang-btn[data-lang="' + code + '"]') || document.querySelector('.lang-btn[data-lang="en"]');
+      panel.classList.add('active');
+      btn.classList.add('active');
+    }
+    const navLang = (navigator.language || 'en').toLowerCase();
+    if (navLang.startsWith('ko')) setLang('ko');
+    else if (navLang.startsWith('ja')) setLang('ja');
+    else if (navLang.startsWith('zh')) setLang('zh');
+  </script>
+</body>
+</html>
